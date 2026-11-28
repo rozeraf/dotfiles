@@ -1,0 +1,151 @@
+/* Ctrl+Tab в стиле Windows 11 Alt+Tab, цвета из noctalia */
+
+/* JS делает панель почти во всю ширину экрана и по этой ширине её центрирует.
+   Поэтому сама панель прозрачная, а видимая плашка — #ctrlTab-previews по центру
+   (подход из мода psu/zen-mods better-ctrl-tab). */
+#ctrlTab-panel {
+  --panel-background-color: transparent !important;
+  --panel-border-color: transparent !important;
+  --panel-box-shadow: none !important;
+  --panel-padding: 0 !important;
+  --panel-text-color: var(--text) !important;
+  font-weight: normal !important;
+  /* Прозрачная панель во всё окно, плашку центрируем внутри сами.
+     Открывает её ровно поверх окна autoconfig (zen/autoconfig) — без него Zen ставит попап
+     по своей оценке размера, и композитор потом двигает его (прыжок и чёрная вспышка). */
+  width: 100vw !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  position: relative !important;
+}
+
+#ctrlTab-previews {
+  column-gap: 6px !important;
+  row-gap: 6px !important;
+  /* попап раскладывает детей сверху вниз и flex-центрирование игнорирует,
+     ::part(content) из userChrome не матчится — центрируем абсолютно относительно панели */
+  position: absolute !important;
+  top: 50%;
+  inset-inline: 0;
+  margin-inline: auto;
+  transform: translateY(-50%);
+  width: fit-content !important;
+  padding: 14px !important;
+  background-color: var(--surface) !important;
+  border: 1px solid var(--outline) !important;
+  border-radius: 12px !important;
+}
+
+/* Flex вместо grid Firefox: максимум 4 карточки в ряд, неполный ряд по центру, как в Win 11.
+   max-width ≈ 4 × (240 превью + 2×8 padding + 2×2 рамка) + 3 × 6 gap = 1058,
+   плюс padding и рамка плашки 2×15 (box-sizing: border-box), с небольшим запасом */
+#ctrlTab-previews {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1095px;
+}
+
+.ctrlTab-preview {
+  flex: none;
+}
+
+/* Ширина превью задаётся из JS inline-стилем, поэтому !important */
+.ctrlTab-canvas > img,
+.ctrlTab-canvas > canvas {
+  width: 240px !important;
+  height: auto !important;
+}
+
+.ctrlTab-preview,
+#ctrlTab-showAll {
+  text-shadow: none !important;
+}
+
+/* Zen рисует кнопкам свой фон и рамку — из-за этого вокруг карточек лишние прямоугольники */
+.ctrlTab-preview {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ctrlTab-preview-inner {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "icon label"
+    "canvas canvas";
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 6px;
+  margin-top: 0 !important;
+  padding: 8px 8px 10px !important;
+  border: 2px solid transparent !important;
+  border-radius: 8px !important;
+  transition: background-color 80ms ease;
+}
+
+.ctrlTab-favicon-container {
+  grid-area: icon;
+  justify-content: center;
+}
+
+.ctrlTab-favicon[src] {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.ctrlTab-label {
+  grid-area: label;
+  margin: 0 !important;
+  text-align: start !important;
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+.ctrlTab-canvas {
+  grid-area: canvas;
+  margin: 0 !important;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35) !important;
+  outline: 1px solid var(--hl_med);
+}
+
+.ctrlTab-preview:hover > .ctrlTab-preview-inner {
+  background-color: var(--hl_low) !important;
+}
+
+.ctrlTab-preview:focus > .ctrlTab-preview-inner {
+  background-color: color-mix(in srgb, var(--primary) 12%, transparent) !important;
+  border-color: var(--primary) !important;
+}
+
+.ctrlTab-preview:focus .ctrlTab-label {
+  color: var(--text);
+}
+
+#ctrlTab-showAll {
+  margin-top: 10px !important;
+  padding: 6px 14px !important;
+  border: 1px solid var(--outline) !important;
+  border-radius: 6px !important;
+  background-color: var(--hl_low) !important;
+  color: var(--subtle) !important;
+}
+
+#ctrlTab-showAll:hover {
+  background-color: var(--hl_med) !important;
+}
+
+#ctrlTab-showAll:focus {
+  border-color: var(--primary) !important;
+  color: var(--text) !important;
+  background-color: color-mix(in srgb, var(--primary) 12%, transparent) !important;
+}
