@@ -7,10 +7,8 @@
 # THEME
 # ------------------------------------------------------------
 
-
-# Overrides
-background = 101010
-foreground = D8D2D8
+# Colors come from themes/noctalia, which Noctalia regenerates. Explicit
+# background/foreground/cursor/selection colors here would override the theme.
 
 background-opacity = 0.88
 
@@ -35,19 +33,8 @@ window-title-font-family = Monaspace Neon NF
 # CURSOR
 # ------------------------------------------------------------
 
-cursor-color = D787FF
-cursor-text = 101010
-
 cursor-style = block
 cursor-style-blink = false
-
-
-# ------------------------------------------------------------
-# SELECTION
-# ------------------------------------------------------------
-
-selection-background = 43284D
-selection-foreground = FFFFFF
 
 
 # ------------------------------------------------------------
@@ -83,9 +70,12 @@ gtk-toolbar-style = flat
 gtk-custom-css = ~/.config/ghostty/gtk.css
 
 keybind = ctrl+shift+c=copy_to_clipboard:plain
+# Default ctrl+enter is toggle_fullscreen; pass it to the program instead
+# (new line in prompts). Fullscreen is Mod+Shift+F in niri.
+keybind = ctrl+enter=unbind
 confirm-close-surface = false
 gtk-single-instance = true
 quit-after-last-window-closed = false
-# initial-window = false  # перенесено в spawn-at-startup niri
+# initial-window=false is passed by niri's spawn-at-startup.
 linux-cgroup = never
 theme = noctalia
