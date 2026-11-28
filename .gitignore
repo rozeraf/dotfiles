@@ -36,3 +36,9 @@ CMakeCache.txt
 
 # cache
 .cache/
+
+# throwaway files (screenshots, test profiles)
+.scratch/
+
+# python bytecode
+__pycache__/
