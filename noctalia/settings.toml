@@ -94,6 +94,7 @@ clipboard_auto_paste = "off"
 
     [shell.screenshot]
     annotate = false
+    directory = "~/Pictures/Screenshots"
 
 [theme]
 source = "wallpaper"

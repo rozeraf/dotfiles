@@ -1,25 +1,30 @@
 # elx configuration file
 
-schema_version = 3
-
 # Display icons next to file names (requires Nerd Font)
 icons = false
 
 # Use colors in output
 color = true
 
-# Respect .gitignore files
-git_ignore = true
+# Entries matched by .gitignore: "hide", "dim" (shown greyed out) or "show"
+git_ignore = "dim"
 
-# Global ignore patterns (glob)
+# Global ignore patterns (gitignore syntax; "!pattern" re-includes, the last match wins)
 # Example: ignore = ["*.json", "node_modules", "bin"]
 ignore = []
 
 # Append indicator (one of /) to directories
 classify = true
 
+# Directories shown in tree view without descending into them (gitignore-style patterns)
+# Example: collapse = ["target", "node_modules", ".git"]
+collapse = ["target", "node_modules", ".venv", ".git"]
+
+# Print how many entries were hidden and why below the listing (terminal output only)
+show_hidden_summary = true
+
 # Default recursion depth for tree view (uncomment to set)
-# depth = 3
+depth = 3
 
 [hyperlinks]
 # Master switch: enable clickable OSC 8 hyperlinks in supported terminals
@@ -37,6 +42,9 @@ headers = true
 # Automatically hide columns that are empty for all shown entries (e.g., Git column if no changes)
 autohide_columns = true
 
+# Permissions display format: symbolic (drwxr-sr-x), octal (4755), both (drwxr-sr-x 4755), none
+permissions_format = "symbolic"
+
 # Columns to display in long listing format.
 # Available columns: git, permissions, links, owner, group, size, date, name
 columns = [
@@ -50,8 +58,40 @@ columns = [
     "git",
 ]
 
+[sort]
+# Primary sort key:
+#   name, name_natural, extension, size, modified, created, git_status, none
+by = "name"
+
+# Tiebreaker when primary values are equal (same keys available, or omit)
+# secondary_by = "name"
+
+# Case-insensitive comparison for name/extension keys
+ignore_case = true
+
+# Reverse sort order (applies to sort keys, not to dir/dotfile grouping)
+reverse = false
+
+# Directory grouping: first, last, mixed
+group_dirs = "mixed"
+
+# Show dotfiles (names starting with .) before regular entries in their group
+dotfiles_first = false
+
+# Per-mode overrides: keys set here replace the values above while the mode is active.
+# Applied in order: [all] (-a), [tree] (-T), [when_not_tty] (output is not a terminal), then CLI flags.
+# Supported keys: icons, color, classify, git_ignore, ignore, collapse, one_per_line.
+# Lists (ignore, collapse) replace the global list.
+[all]
+# classify = true
+
+[tree]
+# git_ignore = "dim"
+# collapse = ["target", "node_modules", ".git"]
+group_dirs = "first"
+
 [when_not_tty]
-# Configuration for when output is redirected (e.g., to a file or pipe)
+# Output redirected to a file or pipe. Hyperlinks are always disabled here.
 icons = false
 color = false
 one_per_line = true
