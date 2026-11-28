@@ -1,43 +1,27 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "display": {
-    "separator": "",
-    "color": {
-      "keys": "#cbbeff",
-      "title": "#cac3dc"
-    },
-    "percent": {
-      "color": {
-        "green": "#eeb8cb",
-        "yellow": "#cbbeff",
-        "red": "#ffb4ab"
-      }
-    }
+    "separator": ""
   },
   "logo": {
-    "type": "none",
+    "type": "file",
+    "source": "~/.config/fastfetch/logo",
+    "color": {
+      "1": "cyan"
+    },
     "position": "top",
     "padding": {
-      "top": 1,
-      "bottom": 0,
-      "left": 0,
-      "right": 0
-    },
-    "color": {
-      "1": "#cb63ff",
-      "2": "#ca63dc"
+      "top": 1
     }
   },
   "modules": [
     {
-      "type": "command",
-      "key": " ",
-      "text": "wallfetch render",
-      "format": "{result}"
-    },
-    {
       "type": "title",
-      "format": "{##e7b4ff}{user-name}@{host-name}{#}"
+      "color": {
+        "user": "magenta",
+        "at": "90",
+        "host": "magenta"
+      }
     },
     {
       "type": "custom",
@@ -50,7 +34,7 @@
       "type": "os",
       "key": "│  ├─ 󰣇  ",
       "keyColor": "cyan",
-      "format": "{name} {##919191}{arch}{#}"
+      "format": "{name} {#90}{arch}{#}"
     },
     {
       "type": "kernel",
@@ -87,15 +71,15 @@
     },
     {
       "type": "terminal",
-      "key": "│  ├─ 󰄛  ",
+      "key": "│  ├─ 󰆍  ",
       "keyColor": "magenta",
-      "format": "{pretty-name} {##919191}{version}{#}"
+      "format": "{pretty-name} {#90}{version}{#}"
     },
     {
       "type": "shell",
       "key": "│  └─   ",
       "keyColor": "magenta",
-      "format": "{pretty-name} {##919191}{version}{#}"
+      "format": "{pretty-name} {#90}{version}{#}"
     },
     {
       "type": "custom",
@@ -121,7 +105,7 @@
       "type": "memory",
       "key": "│  └─   ",
       "keyColor": "yellow",
-      "format": "{used} / {total} {##919191}({percentage}){#}"
+      "format": "{used} / {total} {#90}({percentage}){#}"
     },
     {
       "type": "custom",
@@ -134,34 +118,34 @@
       "type": "disk",
       "key": "│  └─   ",
       "keyColor": "green",
-      "format": "{mountpoint} {size-used} / {size-total} {##919191}({size-percentage}){#}"
+      "format": "{mountpoint} {size-used} / {size-total} {#90}({size-percentage}){#}"
     },
     {
       "type": "custom",
       "key": "└─ ",
-      "keyColor": "blue",
-      "outputColor": "blue",
+      "keyColor": "red",
+      "outputColor": "red",
       "format": "network/"
     },
     {
       "type": "localip",
-      "key": "   ├─ 󰩟  ",
-      "keyColor": "blue",
-      "showIpv4": true,
-      "showIpv6": false,
-      "showPrefixLen": false,
-      "defaultRouteOnly": true,
-      "format": "{ipv4}"
-    },
-    {
-      "type": "localip",
-      "key": "   └─ 󰖩  ",
-      "keyColor": "blue",
+      "key": "   ├─ 󰖩  ",
+      "keyColor": "red",
       "showIpv4": true,
       "showIpv6": false,
       "showPrefixLen": false,
       "defaultRouteOnly": false,
       "namePrefix": "tailscale",
+      "format": "{ipv4}"
+    },
+    {
+      "type": "localip",
+      "key": "   └─ 󰩟  ",
+      "keyColor": "red",
+      "showIpv4": true,
+      "showIpv6": false,
+      "showPrefixLen": false,
+      "defaultRouteOnly": true,
       "format": "{ipv4}"
     }
   ]
