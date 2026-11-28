@@ -12,7 +12,7 @@ Noctalia. Components:
 - `nvim/` — Neovim config (`init.lua`, Lazy.nvim plugin manager)
 - `zsh/` — Zsh config (`.zshrc`, `aliases.zsh`, `prompt.zsh`)
 - `ghostty/` — Ghostty terminal config, GTK CSS, and Noctalia theme
-- `fastfetch/` — Fastfetch config and wallpaper-derived logo
+- `fastfetch/` — Fastfetch config and mini Arch logo
 - `elx/` — elx file-listing config
 - `xkb/` — custom XKB option `custom:reverse_tilde`, required by `niri/config.kdl`
 - `yazi/`, `kitty/`, `chromium/`, `btop/`, `zed/`, `xdg/` — the `apps` component;
