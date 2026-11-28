@@ -406,7 +406,7 @@ resolve_packages() {
 	AUR_PACKAGES=()
 
 	if [[ ${SELECTED[niri]:-} ]]; then
-		for package in niri xdg-desktop-portal xdg-desktop-portal-gtk xwayland-satellite wl-clipboard yazi; do
+		for package in niri xdg-desktop-portal xdg-desktop-portal-gtk xwayland-satellite wl-clipboard yazi polkit-gnome; do
 			add_unique REPO_PACKAGES "$package"
 		done
 		[[ $PLATFORM == arch ]] && add_unique REPO_PACKAGES ly
