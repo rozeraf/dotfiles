@@ -7,7 +7,7 @@ Personal configuration for an Artix/Arch Linux desktop built around Niri and Noc
 - **OS:** Artix Linux (Arch-compatible packages)
 - **Compositor:** Niri
 - **Desktop shell:** Noctalia Shell
-- **Shell:** Zsh with Starship
+- **Shell:** Zsh with a native async prompt
 - **Terminal:** Ghostty
 - **Editor:** Neovim
 - **CLI tools:** `elx`, `fzf`, `ripgrep`, `fd`, `bat`, `zoxide`
@@ -27,7 +27,6 @@ dotfiles/
 ├── nvim/         Neovim config managed with lazy.nvim
 ├── pacman/       Managed repository blocks, Artix protection hook, package lists
 ├── pipewire/      PipeWire and WirePlumber bass EQ settings
-├── starship/     Starship prompt
 ├── systemd/      systemd user units used on Arch (ssh-agent, personal services)
 ├── wallfetch/    Independent palette provider config and template
 ├── tests/        Isolated installer tests
@@ -36,6 +35,7 @@ dotfiles/
 ├── xkb/          Custom XKB option custom:reverse_tilde used by Niri
 ├── yazi/         Yazi keymap and Noctalia flavor
 ├── zed/          Zed settings (seeded copy)
+├── zen/          Zen Browser user.js, chrome CSS, test script (see zen/README.md)
 ├── zsh/          Zsh startup, aliases, and functions
 └── elx/          elx file-listing config
 ```
@@ -77,7 +77,7 @@ installer retains the fallback plan: on Artix it installs `noctalia-git` with
 `paru` is missing, it is bootstrapped from its AUR PKGBUILD after installing
 `base-devel` and Git.
 
-The full setup includes Niri, Noctalia, Ghostty, Neovim, Zsh, Starship,
+The full setup includes Niri, Noctalia, Ghostty, Neovim, Zsh,
 PipeWire, Fastfetch, fonts and Wayland utilities. It can also clone, build, and install
 `fzf-tab` and the three programs from
 [`rozeraf/tutors`](https://github.com/rozeraf/tutors). User-built binaries are
@@ -120,7 +120,7 @@ Useful modes:
 ./install.sh --platform artix --yes
 ./install.sh --platform artix --with-repositories --dry-run
 ./install.sh --platform artix --without-repositories
-./install.sh --components nvim,zsh,starship --no-packages
+./install.sh --components nvim,zsh --no-packages
 ./install.sh --components fastfetch,elx,tutors
 ```
 
@@ -224,24 +224,21 @@ The Zsh configuration does not use Oh My Zsh. It loads system packages directly:
 - zsh-history-substring-search;
 - zsh-syntax-highlighting;
 - fzf and fzf-tab;
-- zoxide;
-- Starship.
+- zoxide.
 
-Selecting the `zsh` installer component also selects the Starship package and
-config, and clones `fzf-tab` into `~/.local/share/zsh/fzf-tab`. This core shell
+Selecting the `zsh` installer component deploys the shell config (with the
+native prompt in `zsh/prompt.zsh`) and clones `fzf-tab` into `~/.local/share/zsh/fzf-tab`. This core shell
 setup is installed even with `--no-extras`.
 
 Notable aliases:
 
 ```text
 ff       fastfetch
-vide     neovide
 ls       elx
 la       elx -la
 ll       elx -l
 tree     elx --tree
-i        sudo pacman -S
-zi       interactive zoxide query
+zi       interactive zoxide jump (from zoxide init)
 ```
 
 ## Neovim
@@ -287,7 +284,7 @@ paru -S --needed - < <(grep -v '^#' pacman/packages-aur.txt | grep .)
 Typical packages for this setup:
 
 ```bash
-sudo pacman -S --needed base-devel git neovim zsh starship fastfetch \
+sudo pacman -S --needed base-devel git neovim zsh fastfetch \
   ripgrep fd fzf bat zoxide wl-clipboard ghostty \
   zsh-autosuggestions zsh-history-substring-search zsh-syntax-highlighting \
   ttf-nerd-fonts-symbols-common

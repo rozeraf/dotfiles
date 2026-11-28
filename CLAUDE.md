@@ -10,16 +10,16 @@ Noctalia. Components:
 - `niri/` — Niri scrollable tiling compositor config
 - `noctalia/` — Noctalia user settings
 - `nvim/` — Neovim config (`init.lua`, Lazy.nvim plugin manager)
-- `zsh/` — Zsh config (`.zshrc`, `aliases.zsh`, `functions.zsh`)
+- `zsh/` — Zsh config (`.zshrc`, `aliases.zsh`, `prompt.zsh`)
 - `ghostty/` — Ghostty terminal config, GTK CSS, and Noctalia theme
 - `fastfetch/` — Fastfetch config and wallpaper-derived logo
 - `elx/` — elx file-listing config
-- `starship/` — Starship prompt config
 - `xkb/` — custom XKB option `custom:reverse_tilde`, required by `niri/config.kdl`
 - `yazi/`, `kitty/`, `chromium/`, `btop/`, `zed/`, `xdg/` — the `apps` component;
   btop, Zed and `mimeapps.list` are seeded copies, not symlinks
 - `systemd/` — ssh-agent plus personal user services (`services` component, Arch only)
 - `pacman/packages-*.txt` — remaining Arch/AUR packages not managed by `install.sh`
+- `zen/` — Zen Browser `user.js` and chrome CSS (not linked by `install.sh`); see `zen/README.md`
 
 ## Build & Install
 
@@ -45,13 +45,24 @@ Other operators, including `c` and `s`, retain normal Vim register behavior.
 
 ### zsh
 
-`.zshrc` sources `aliases.zsh` and `functions.zsh`. File-listing aliases use
-`elx`; the shell also initializes fzf-tab, zoxide, Starship, autosuggestions,
-history substring search, and syntax highlighting.
+`.zshrc` sources `aliases.zsh` and `prompt.zsh` from the
+directory its symlink resolves to. File-listing aliases use `elx`; the shell
+also initializes fzf-tab, zoxide, autosuggestions, syntax highlighting, and
+history substring search.
+
+Startup speed is a requirement: no external processes on the hot path. Tool
+init scripts (`fzf --zsh`, `zoxide init`) are cached in `~/.cache/zsh`, and
+`prompt.zsh` is a native prompt (no Starship) whose `git status` runs
+asynchronously.
+
+## Scripts
+
+- `zen/scripts/zen-test.py` — isolated Zen over Marionette: `ctrltab` screenshots/measures the Ctrl+Tab panel, `js` runs chrome JS
+- `zen/scripts/install-autoconfig.sh` — installs the Zen Ctrl+Tab JS patch into /opt plus a pacman hook (sudo)
 
 ## Dependencies
 
 ```zsh
-sudo pacman -S base-devel neovim git ripgrep fd fzf bat zoxide starship \
+sudo pacman -S base-devel neovim git ripgrep fd fzf bat zoxide \
   fastfetch ghostty ttf-nerd-fonts-symbols-common wl-clipboard
 ```

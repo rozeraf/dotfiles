@@ -1,10 +1,7 @@
-# ~/.config/zsh/aliases.zsh
+# aliases.zsh — sourced by .zshrc
 
 # Fastfetch
-alias ff="fastfetch"
-
-# Neovide
-alias vide="neovide"
+alias ff='fastfetch'
 
 # File tools
 alias ls='elx'
@@ -17,10 +14,3 @@ alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
 
-# Package management
-alias i='sudo pacman -S'
-
-# Zoxide
-alias zi='zoxide query -i'
-
-alias zen-alpha='zen-browser -P alpha --no-remote'

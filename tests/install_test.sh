@@ -14,7 +14,7 @@ fail() {
 run_installer() {
 	HOME=$TEST_ROOT "$REPO_DIR/install.sh" \
 		--platform artix \
-		--components starship \
+		--components elx \
 		--no-packages \
 		--no-extras \
 		--yes \
@@ -23,9 +23,9 @@ run_installer() {
 
 printf 'test: clean install\n'
 run_installer >/dev/null
-target="$TEST_ROOT/.config/starship.toml"
-[[ -L $target ]] || fail "starship config was not linked"
-[[ $(realpath -- "$target") == "$REPO_DIR/starship/starship.toml" ]] || fail "link points to the wrong source"
+target="$TEST_ROOT/.config/elx/config.toml"
+[[ -L $target ]] || fail "elx config was not linked"
+[[ $(realpath -- "$target") == "$REPO_DIR/elx/config.toml" ]] || fail "link points to the wrong source"
 
 printf 'test: repeated install\n'
 output=$(run_installer)
@@ -36,7 +36,7 @@ rm -- "$target"
 printf 'local config\n' > "$target"
 run_installer >/dev/null
 [[ -L $target ]] || fail "conflicting file was not replaced with a link"
-backup=$(find "$TEST_ROOT/.local/state/dotfiles-backups" -type f -name starship.toml -print -quit)
+backup=$(find "$TEST_ROOT/.local/state/dotfiles-backups" -type f -name config.toml -print -quit)
 [[ -n $backup ]] || fail "conflicting file was not backed up"
 [[ $(<"$backup") == "local config" ]] || fail "backup content changed"
 
@@ -44,7 +44,7 @@ printf 'test: dry run\n'
 rm -- "$target"
 HOME=$TEST_ROOT "$REPO_DIR/install.sh" \
 	--platform artix \
-	--components starship \
+	--components elx \
 	--no-packages \
 	--no-extras \
 	--dry-run \
@@ -63,7 +63,7 @@ printf '#!/usr/bin/env bash\nexit 1\n' > "$fake_bin/pacman"
 chmod +x "$fake_bin/pacman"
 if PATH="$fake_bin:$PATH" HOME=$TEST_ROOT "$REPO_DIR/install.sh" \
 	--platform artix \
-	--components starship \
+	--components elx \
 	--dry-run \
 	--without-repositories \
 	--no-extras \
@@ -145,10 +145,10 @@ output=$(HOME=$TEST_ROOT "$REPO_DIR/install.sh" \
 
 printf 'test: optional zsh integrations\n'
 # shellcheck disable=SC2016
-grep -Fq '[[ -r "$HOME/.local/share/zsh/fzf-tab/fzf-tab.plugin.zsh" ]]' "$REPO_DIR/zsh/.zshrc" || \
+grep -Fq '[[ -r $HOME/.local/share/zsh/fzf-tab/fzf-tab.plugin.zsh ]]' "$REPO_DIR/zsh/.zshrc" || \
 	fail "fzf-tab is sourced without an existence check"
-grep -Fq 'if (( $+commands[starship] )); then' "$REPO_DIR/zsh/.zshrc" || \
-	fail "Starship is initialized without a command check"
+! grep -q 'starship' "$REPO_DIR/zsh/.zshrc" || fail "zshrc still references Starship"
+zsh -n "$REPO_DIR/zsh/.zshrc" "$REPO_DIR/zsh/prompt.zsh" || fail "zsh config has syntax errors"
 
 printf 'test: complete Zsh component plan\n'
 output=$(HOME=$TEST_ROOT "$REPO_DIR/install.sh" \
@@ -158,8 +158,8 @@ output=$(HOME=$TEST_ROOT "$REPO_DIR/install.sh" \
 	--no-extras \
 	--dry-run \
 	--yes)
-[[ $output == *" starship"* ]] || fail "Zsh component did not include the Starship package"
-[[ $output == *"$REPO_DIR/starship/starship.toml"* ]] || fail "Zsh component did not deploy the Starship config"
+[[ $output != *" starship"* ]] || fail "Zsh component still includes the Starship package"
+[[ $output == *"$REPO_DIR/zsh/prompt.zsh"* ]] || fail "Zsh component did not deploy the prompt"
 [[ $output == *"github.com/Aloxaf/fzf-tab.git"* ]] || fail "Zsh component did not clone fzf-tab"
 [[ $output == *"GIT_TERMINAL_PROMPT=0"* && $output == *"credential.helper="* ]] || \
 	fail "public clone could still invoke a broken GitHub credential helper"

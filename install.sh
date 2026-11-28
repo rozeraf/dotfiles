@@ -3,7 +3,7 @@
 set -euo pipefail
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
-ALL_COMPONENTS=(niri noctalia pipewire ghostty nvim zsh starship fastfetch elx apps services tutors)
+ALL_COMPONENTS=(niri noctalia pipewire ghostty nvim zsh fastfetch elx apps services tutors)
 
 PLATFORM=""
 DRY_RUN=false
@@ -42,12 +42,12 @@ Options:
   --help, -h                Show this help
 
 Components:
-  niri noctalia pipewire ghostty nvim zsh starship fastfetch elx apps services tutors
+  niri noctalia pipewire ghostty nvim zsh fastfetch elx apps services tutors
 
 Examples:
   ./install.sh
   ./install.sh --platform artix --yes
-  ./install.sh --components nvim,zsh,starship --no-packages
+  ./install.sh --components nvim,zsh --no-packages
   ./install.sh --dry-run --components all
   ./install.sh --uninstall --components nvim,zsh
 EOF
@@ -383,10 +383,6 @@ select_components() {
 	done
 	((${#SELECTED[@]})) || die "no components selected"
 
-	# Starship and its repository-managed config are part of the Zsh setup.
-	if [[ ${SELECTED[zsh]:-} ]]; then
-		SELECTED[starship]=1
-	fi
 	if [[ ${SELECTED[noctalia]:-} ]]; then
 		SELECTED[pipewire]=1
 	fi
@@ -455,8 +451,6 @@ resolve_packages() {
 			add_unique REPO_PACKAGES "$package"
 		done
 	fi
-
-	[[ ${SELECTED[starship]:-} ]] && add_unique REPO_PACKAGES starship
 
 	if [[ ${SELECTED[fastfetch]:-} ]]; then
 		for package in fastfetch jq; do add_unique REPO_PACKAGES "$package"; done
@@ -767,10 +761,7 @@ deploy_component() {
 		zsh)
 			$action "$SCRIPT_DIR/zsh/.zshrc" "$HOME/.zshrc"
 			$action "$SCRIPT_DIR/zsh/aliases.zsh" "$HOME/.config/zsh/aliases.zsh"
-			$action "$SCRIPT_DIR/zsh/functions.zsh" "$HOME/.config/zsh/functions.zsh"
-			;;
-		starship)
-			$action "$SCRIPT_DIR/starship/starship.toml" "$HOME/.config/starship.toml"
+			$action "$SCRIPT_DIR/zsh/prompt.zsh" "$HOME/.config/zsh/prompt.zsh"
 			;;
 		fastfetch)
 			$action "$SCRIPT_DIR/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
