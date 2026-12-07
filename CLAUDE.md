@@ -8,17 +8,22 @@ Personal dotfiles for an Artix/Arch Linux desktop built around Niri and
 Noctalia. Components:
 
 - `niri/` — Niri scrollable tiling compositor config
-- `noctalia/` — Noctalia user settings
+- `noctalia/` — Noctalia user settings; `wallpapers/` (each PNG with its generator
+  settings JSON) is seeded into `~/Pictures/Wallpapers` by the same component
+- `pipewire/` — bass EQ for PipeWire/WirePlumber (`pipewire` component)
 - `nvim/` — Neovim config (`init.lua`, Lazy.nvim plugin manager)
 - `zsh/` — Zsh config (`.zshrc`, `aliases.zsh`, `prompt.zsh`)
 - `ghostty/` — Ghostty terminal config, GTK CSS, and Noctalia theme
-- `fastfetch/` — Fastfetch config and mini Arch logo
+- `fastfetch/` — Fastfetch config and mini Arch logo; `wallfetch/` (palette from the
+  wallpaper) is deployed by the same component
 - `elx/` — elx file-listing config
 - `xkb/` — custom XKB option `custom:reverse_tilde`, required by `niri/config.kdl`
 - `yazi/`, `kitty/`, `chromium/`, `btop/`, `zed/`, `xdg/` — the `apps` component;
   btop, Zed and `mimeapps.list` are seeded copies, not symlinks
 - `systemd/` — ssh-agent plus personal user services (`services` component, Arch only)
 - `pacman/packages-*.txt` — remaining Arch/AUR packages not managed by `install.sh`
+- `tutors` component — builds rozeraf/tutors from source, no config files
+- `tests/install_test.sh` — installer tests, run against a temporary `$HOME`
 - `zen/` — Zen Browser `user.js` and chrome CSS (not linked by `install.sh`); see `zen/README.md`
 
 ## Build & Install
