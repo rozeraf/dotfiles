@@ -8,8 +8,7 @@ Personal dotfiles for an Artix/Arch Linux desktop built around Niri and
 Noctalia. Components:
 
 - `niri/` — Niri scrollable tiling compositor config
-- `noctalia/` — Noctalia user settings; `wallpapers/` (each PNG with its generator
-  settings JSON) is seeded into `~/Pictures/Wallpapers` by the same component
+- `noctalia/` — Noctalia user settings; `wallpapers/` is seeded into `~/Pictures/Wallpapers` by the same component
 - `pipewire/` — bass EQ for PipeWire/WirePlumber (`pipewire` component)
 - `nvim/` — Neovim config (`init.lua`, Lazy.nvim plugin manager)
 - `zsh/` — Zsh config (`.zshrc`, `aliases.zsh`, `prompt.zsh`)

@@ -109,13 +109,13 @@ wallpaper_scheme = "m3-rainbow"
 directory = "/home/raf/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/raf/Pictures/Wallpapers/overlapping-pills-1920x1080(8).png"
+    path = "/home/raf/Pictures/Wallpapers/pills-1680x1050-sky-navy-1p4j9dr.png"
 
     [wallpaper.last]
-    path = "/home/raf/Pictures/Wallpapers/overlapping-pills-1920x1080(8).png"
+    path = "/home/raf/Pictures/Wallpapers/pills-1680x1050-sky-navy-1p4j9dr.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/raf/Pictures/Wallpapers/overlapping-pills-1920x1080(8).png"
+    path = "/home/raf/Pictures/Wallpapers/pills-1680x1050-sky-navy-1p4j9dr.png"
 
 [widget.appmenu]
 capsule = true
