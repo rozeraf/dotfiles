@@ -32,9 +32,15 @@ _zcache_init() {
 export EDITOR=nvim
 export VISUAL=nvim
 export GPG_TTY=$TTY
+export ANDROID_HOME=$HOME/Android/Sdk
+export JAVA_HOME=$HOME/droid/jdk
 
 typeset -U path PATH
 path=(
+    $ANDROID_HOME/cmdline-tools/latest/bin(N-/)
+    $ANDROID_HOME/emulator(N-/)
+    $ANDROID_HOME/platform-tools(N-/)
+    $JAVA_HOME/bin(N-/)
     ~/.local/bin(N-/)
     ~/.npm-global/bin(N-/)
     ~/.cargo/bin(N-/)
