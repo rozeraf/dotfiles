@@ -10,6 +10,17 @@ application/xhtml+xml=zen.desktop
 application/x-extension-xhtml=zen.desktop
 application/x-extension-xht=zen.desktop
 image/png=imv.desktop
+application/pdf=zen.desktop
+text/xml=zen.desktop
+application/xml=zen.desktop
+application/rss+xml=zen.desktop
+application/rdf+xml=zen.desktop
+application/x-xpinstall=zen.desktop
+x-scheme-handler/ftp=zen.desktop
+image/jpeg=imv.desktop
+image/gif=imv.desktop
+image/webp=imv.desktop
+application/xhtml_xml=zen.desktop
 
 [Added Associations]
 x-scheme-handler/http=zen.desktop;
